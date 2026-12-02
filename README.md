@@ -56,3 +56,58 @@ Mugabo, J., & Uwase, C. (2023). Digitalising Wildlife Reserves: Challenges with 
 National Institute of Statistics of Rwanda (NISR). (2023). Tourism and Transport Statistics. Statistical Publications. Available from: https://statistics.gov.rw
 Oracle Corporation. (2024). Oracle Database PL/SQL Language Reference & Developers Guide. Oracle Documentation. Available from: https://docs.oracle.com
 World Bank. (2024). Rwanda Economic Update: Tourism Sector Resilience & Conservation Funding. World Bank Group. Available from: https://data.worldbank.org
+
+
+## Phase III - Database Creation and Configuration
+
+### Database Environment
+
+- Database: Oracle Database 21c Enterprise Edition
+- Development Tool: Oracle SQL Developer
+- Environment: Local Computer (Windows)
+- Group: C
+- Student ID: 29343
+
+### Database Configuration
+
+| Component | Configuration |
+|---|---|
+| PDB Name | C_29343_YANNICK_PARKS_DB |
+| Administrator | YANNICK_ADMIN |
+| Database Status | READ WRITE |
+| Archive Logging | ARCHIVELOG |
+| Enterprise Manager Port | 5543 |
+
+### Tablespace Configuration
+
+| Tablespace | Initial Size | Maximum Size | Autoextend |
+|---|---:|---:|---|
+| PARKS_DATA | 100 MB | 1024 MB | YES |
+| PARKS_IDX | 50 MB | 500 MB | YES |
+| PARKS_TEMP | 50 MB | 500 MB | YES |
+
+### SQL Scripts
+
+- [PDB Creation](database/setup/01_create_pdb.sql)
+- [Administrator Configuration](database/setup/02_create_user.sql)
+- [Tablespace Configuration](database/setup/03_tablespaces.sql)
+- [Archive Logging](database/setup/04_archive_log.sql)
+- [Database Verification](database/setup/05_verify.sql)
+
+### Implementation Evidence
+
+- [Phase III Screenshots](screenshots/phase3/)
+
+### Phase III Achievements
+
+- Successfully created and opened the pluggable database.
+- Configured the database administrator and privileges.
+- Created data, index and temporary tablespaces.
+- Assigned tablespace quotas.
+- Enabled archive logging for database recovery.
+- Configured Oracle Enterprise Manager Express.
+- Verified database connectivity and configuration.
+
+**Status: Phase III implementation completed.**
+
+**Next Phase: Phase IV - Database Design and Implementation.**
