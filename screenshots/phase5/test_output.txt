@@ -1,0 +1,37 @@
+User-pasted SQL Developer output (selected excerpts, not a screenshot)
+PKG_PARK_MANAGEMENT PACKAGE VALID
+PKG_PARK_MANAGEMENT PACKAGE BODY VALID
+Expired permits cancelled: 93
+Test changes rolled back successfully.
+Remaining capacity: 94
+Permit price: 500
+Visitor permit count: 1
+Park revenue: 220100
+PASS: Duplicate visitor rejected.
+Test visitors remaining: 0
+Permit issued successfully.
+TEST 1 - Permit status: Pending
+Capacity before: 94
+Capacity after: 93
+PASS: Capacity reduced correctly.
+Permit cancelled successfully.
+TEST 3 - Cancellation: Cancelled
+Permit issued successfully.
+Payment recorded successfully.
+TEST 5 - Payment: Paid
+Amount: USD 1500
+Permit status: Confirmed
+PASS: Duplicate payment rejected.
+PASS: Paid cancellation rejected.
+PASS: Invalid booking date rejected.
+PASS: Overbooking prevented.
+Test permits remaining: 0
+ALL BUSINESS TESTS PASSED.
+VISITORS 526
+PERMITS 978
+REVENUE_LOGS 978
+FUNCTION VALID 4
+PROCEDURE VALID 4
+PACKAGE VALID 1
+PACKAGE BODY VALID 1
+Compilation error query: 0 rows selected.

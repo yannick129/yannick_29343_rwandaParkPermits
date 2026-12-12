@@ -116,3 +116,30 @@ World Bank. (2024). Rwanda Economic Update: Tourism Sector Resilience & Conserva
 **Status: Phase III implementation completed.**
 
 **Next Phase: Phase IV - Database Design and Implementation.**
+
+# Phase V — PL/SQL Development
+Yannick Credo MUSEMAKWELI | 29343 | Group C | Rwanda Parks Visitor and Permit Tracking System
+
+Oracle 21c, PDB C_29343_YANNICK_PARKS_DB, YANNICK_ADMIN.
+
+## Implementation
+Four functions calculate capacity, price, visitor permit count and paid park revenue. Four procedures register visitors, issue permits, cancel unpaid permits and record payment. PKG_PARK_MANAGEMENT exposes operations, explicit and parameterized cursors, and BULK COLLECT/FORALL cancellation of expired unpaid pending permits. Caller controls commits; tests use rollback. Analytical queries demonstrate RANK, ROW_NUMBER, SUM OVER, LAG and DENSE_RANK.
+
+## Observed results
+User-reported SQL Developer output: 10 valid objects, zero compilation errors; 93 expired permits temporarily cancelled and rolled back; capacity 94 to 93; payment USD 1500 confirmed; duplicate visitor/payment, paid cancellation, invalid booking date and overbooking rejected. Final counts: 526 visitors, 978 permits, 978 revenue records; zero temporary permits/visitors. Paid park revenue: Volcanoes 220100, Akagera 19145, Nyungwe 12010 USD (project dataset, not official statistics).
+
+## Limitations
+Scripts are reconstructed from the conversation, not exported from Oracle or independently executed after packaging. Overbooking protection applies through the procedure, not direct DML. Revenue month is booking month; running total uses revenue ID order, not payment chronology. Payment assumes at most one unpaid revenue row per permit; schema does not enforce this. No screenshots were supplied for Phase V. Text evidence is user-pasted output, not a screenshot. Run scripts 11–13 in order only if rebuilding; 14 is read-only; 15 temporarily modifies data and rolls back, use a dedicated session.
+
+## Phase V — PL/SQL Development
+
+- Four functions, four procedures, package specification and body: all VALID.
+- Explicit and parameterized cursors, BULK COLLECT and FORALL.
+- Five analytical functions and transaction/exception tests.
+- Business tests passed; 526 visitors, 978 permits and 978 revenue records retained.
+- [SQL scripts](database/plsql/)
+- [Implementation report](docs/Phase_V_Report.md)
+- [Text test evidence](screenshots/phase5/test_output.txt)
+
+Practical tests completed; screenshot evidence pending. Capacity protection is procedure-based.
+
