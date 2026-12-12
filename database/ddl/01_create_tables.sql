@@ -1,102 +1,71 @@
--- Name: Yannick Credo MUSEMAKWELI
--- Student ID: 29343
--- Group: C
--- Project: Rwanda Parks Visitor and Permit Tracking System
--- Phase IV: Table Creation
-
--- 1. National Parks
-
-CREATE TABLE NATIONAL_PARKS (
-    park_id VARCHAR2(10),
-    park_name VARCHAR2(100)
-) TABLESPACE PARKS_DATA;
-
-
--- 2. Park Activities
-
-CREATE TABLE PARK_ACTIVITIES (
-    activity_id VARCHAR2(10),
-    park_id VARCHAR2(10),
-    activity_name VARCHAR2(100)
-) TABLESPACE PARKS_DATA;
-
-
--- 3. Visitor Categories
-
-CREATE TABLE VISITOR_CATEGORIES (
-    category_id NUMBER(10),
-    category_name VARCHAR2(30)
-) TABLESPACE PARKS_DATA;
-
-
--- 4. Visitors
-
-CREATE TABLE VISITORS (
-    visitor_id VARCHAR2(10),
-    category_id NUMBER(10),
-    first_name VARCHAR2(80),
-    last_name VARCHAR2(80)
-) TABLESPACE PARKS_DATA;
-
-
--- 5. Permit Rates
-
-CREATE TABLE PERMIT_RATES (
-    rate_id NUMBER(10),
-    activity_id VARCHAR2(10),
-    category_id NUMBER(10),
-    permit_price NUMBER(10,2),
-    currency CHAR(3)
-) TABLESPACE PARKS_DATA;
-
-
--- 6. Daily Capacity
-
-CREATE TABLE DAILY_CAPACITY (
-    capacity_id NUMBER(10),
-    activity_id VARCHAR2(10),
-    visit_date DATE,
-    daily_capacity NUMBER(6)
-) TABLESPACE PARKS_DATA;
-
-
--- 7. Permits
-
-CREATE TABLE PERMITS (
-    permit_id VARCHAR2(15),
-    visitor_id VARCHAR2(10),
-    rate_id NUMBER(10),
-    capacity_id NUMBER(10),
-    booking_date DATE,
-    time_slot VARCHAR2(5),
-    permit_status VARCHAR2(15) DEFAULT 'Pending'
-) TABLESPACE PARKS_DATA;
-
-
--- 8. Revenue Logs
-
-CREATE TABLE REVENUE_LOGS (
-    revenue_id NUMBER(10),
-    permit_id VARCHAR2(15),
-    payment_status VARCHAR2(10) DEFAULT 'Unpaid',
-    amount NUMBER(10,2)
-) TABLESPACE PARKS_DATA;
-
-
--- 9. System Users
-
-CREATE TABLE SYSTEM_USERS (
-    user_id NUMBER(10),
-    username VARCHAR2(80),
-    role_name VARCHAR2(30)
-) TABLESPACE PARKS_DATA;
-
-
--- 10. Audit Logs
+-- Phase IV | Yannick Credo MUSEMAKWELI | 29343 | Group C
+-- Rwanda Parks Visitor and Permit Tracking System
+-- Run only on a fresh schema with PARKS_DATA and PARKS_IDX available.
 
 CREATE TABLE AUDIT_LOGS (
-    audit_id NUMBER(10),
-    user_id NUMBER(10),
-    action_name VARCHAR2(100),
-    action_time TIMESTAMP DEFAULT SYSTIMESTAMP
+    "AUDIT_ID" NUMBER(10,0),
+    "USER_ID" NUMBER(10,0),
+    "ACTION_NAME" VARCHAR2(100),
+    "ACTION_TIME" TIMESTAMP (6) DEFAULT SYSTIMESTAMP
+) TABLESPACE PARKS_DATA;
+
+CREATE TABLE DAILY_CAPACITY (
+    "CAPACITY_ID" NUMBER(10,0),
+    "ACTIVITY_ID" VARCHAR2(10),
+    "VISIT_DATE" DATE,
+    "DAILY_CAPACITY" NUMBER(6,0)
+) TABLESPACE PARKS_DATA;
+
+CREATE TABLE NATIONAL_PARKS (
+    "PARK_ID" VARCHAR2(10),
+    "PARK_NAME" VARCHAR2(100)
+) TABLESPACE PARKS_DATA;
+
+CREATE TABLE PARK_ACTIVITIES (
+    "ACTIVITY_ID" VARCHAR2(10),
+    "PARK_ID" VARCHAR2(10),
+    "ACTIVITY_NAME" VARCHAR2(100)
+) TABLESPACE PARKS_DATA;
+
+CREATE TABLE PERMITS (
+    "PERMIT_ID" VARCHAR2(15),
+    "VISITOR_ID" VARCHAR2(10),
+    "RATE_ID" NUMBER(10,0),
+    "CAPACITY_ID" NUMBER(10,0),
+    "BOOKING_DATE" DATE,
+    "TIME_SLOT" VARCHAR2(5),
+    "PERMIT_STATUS" VARCHAR2(15) DEFAULT 'Pending'
+) TABLESPACE PARKS_DATA;
+
+CREATE TABLE PERMIT_RATES (
+    "RATE_ID" NUMBER(10,0),
+    "ACTIVITY_ID" VARCHAR2(10),
+    "CATEGORY_ID" NUMBER(10,0),
+    "PERMIT_PRICE" NUMBER(10,2),
+    "CURRENCY" CHAR(3)
+) TABLESPACE PARKS_DATA;
+
+CREATE TABLE REVENUE_LOGS (
+    "REVENUE_ID" NUMBER(10,0),
+    "PERMIT_ID" VARCHAR2(15),
+    "PAYMENT_STATUS" VARCHAR2(10) DEFAULT 'Unpaid',
+    "AMOUNT" NUMBER(10,2)
+) TABLESPACE PARKS_DATA;
+
+CREATE TABLE SYSTEM_USERS (
+    "USER_ID" NUMBER(10,0),
+    "USERNAME" VARCHAR2(80),
+    "ROLE_NAME" VARCHAR2(30)
+) TABLESPACE PARKS_DATA;
+
+CREATE TABLE VISITORS (
+    "VISITOR_ID" VARCHAR2(10),
+    "CATEGORY_ID" NUMBER(10,0),
+    "FIRST_NAME" VARCHAR2(80),
+    "LAST_NAME" VARCHAR2(80)
+) TABLESPACE PARKS_DATA;
+
+CREATE TABLE VISITOR_CATEGORIES (
+    "CATEGORY_ID" NUMBER(10,0),
+    "CATEGORY_NAME" VARCHAR2(30)
 ) TABLESPACE PARKS_DATA;
