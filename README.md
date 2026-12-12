@@ -145,3 +145,9 @@ Practical tests completed; screenshot evidence pending. Capacity protection is p
 
 ## Phase VI — Advanced Programming and Auditing
 Implemented weekday and holiday restrictions, eight security triggers including a compound permit trigger, auditing, employee/viewer roles, SQL injection testing and two traced transactions. Final validation: eight valid/enabled triggers, zero invalid objects, indexes or constraints, 526 visitors, 978 permits and 978 revenue records. Two holiday fixtures and 12 audit records (six allowed, six denied). See docs/phase6_report.pdf and trace/. Source export and local screenshots must be added before final submission.
+
+## Phase VII — Live innovation and final validation
+
+[Innovation instructions](innovation/README.md) | [Report](innovation/Innovation_Report.pdf) | [Pipeline](docs/pipeline/data_pipeline.png) | [Presentation](docs/presentation/C_29343_Yannick_RwandaParks_presentation.pptx) | [Validation SQL](tests/Phase_VII_Validation.sql) | [Challenges and future work](docs/Challenges_and_Future_Work.md)
+
+Python Streamlit connects to Oracle 21c PDB C_29343_YANNICK_PARKS_DB using separate viewer and employee accounts. Four PL/SQL transaction operations passed with rollback; invalid booking date and injection tests behaved as expected. Final results: 526 visitors, 978 permits, 829 confirmed, 978 revenue records, USD 251255 paid revenue, 8 enabled triggers, zero invalid objects/errors, 11 allowed and 6 denied audit entries. Project data are illustrative, not official statistics. See innovation/screenshots/.

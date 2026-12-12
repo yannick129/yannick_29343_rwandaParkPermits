@@ -1,0 +1,23 @@
+PHASE VII — observed results, 12 December 2026
+Yannick Credo MUSEMAKWELI | 29343 | Group C
+Source: user-provided application screenshots and SQL Developer output.
+Viewer connection: successful, 978 permits.
+Employee connection: successful, 526 visitors.
+Injection test: zero matches.
+Registration, issuance, cancellation, payment: allowed and rolled back.
+Invalid booking: ORA-20003.
+Final validation:
+Visitors 526
+Permits 978
+Revenue records 978
+Remaining test visitors 0
+Remaining test permits 0
+Invalid objects 0
+Enabled security triggers 8
+Compilation errors 0
+B0205 Pending
+B0671 Pending
+Paid revenue USD 251255
+Audit ALLOWED 11
+Audit DENIED 6
+These are project dataset results, not official tourism statistics.
