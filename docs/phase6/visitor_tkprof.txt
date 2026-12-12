@@ -1,0 +1,321 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Sat Dec 12 11:21:04 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: orcl_ora_13620_VISITOR_TX.trc
+Sort options: default
+
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+declare
+    l_line varchar2(32767);
+    l_done number;
+    l_buffer varchar2(32767) := '';
+    l_lengthbuffer number := 0;
+    l_lengthline number := 0;
+begin 
+  loop 
+    dbms_output.get_line( l_line, l_done ); 
+    if (l_buffer is null) then 
+      l_lengthbuffer := 0; 
+    else 
+      l_lengthbuffer := length(l_buffer); 
+    end if; 
+    if (l_line is null) then 
+      l_lengthline := 0; 
+    else 
+      l_lengthline := length(l_line); 
+    end if; 
+  exit when l_lengthbuffer + l_lengthline > :maxbytes OR l_lengthbuffer + l_lengthline > 32767 OR l_done = 1; 
+  l_buffer := l_buffer || l_line || chr(10); 
+    end loop; 
+    :done := l_done; 
+    :buffer := l_buffer; 
+    :line := l_line; 
+end;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           2
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0          0          0           2
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+********************************************************************************
+
+DECLARE
+    v_category NUMBER;
+BEGIN
+    SAVEPOINT trace_test;
+    SELECT MIN(category_id)
+    INTO v_category
+    FROM visitor_categories;
+    sp_register_visitor(
+        'TRC29343',
+        v_category,
+        'Trace',
+        'Visitor'
+    );
+    ROLLBACK TO trace_test;
+    DBMS_OUTPUT.PUT_LINE(
+        'PASS: Registration traced and rolled back.'
+    );
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK TO trace_test;
+        RAISE;
+END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.01          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+********************************************************************************
+
+SQL ID: b2f88hpc26tn5 Plan Hash: 0
+
+SAVEPOINT TRACE_TEST
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: 6q46mrahav9q3 Plan Hash: 1320215103
+
+SELECT MIN(CATEGORY_ID) 
+FROM
+ VISITOR_CATEGORIES
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.01       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.01       0.00          0          1          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=131 us starts=1)
+         1          1          1   INDEX FULL SCAN (MIN/MAX) PK_VISITOR_CATEGORIES (cr=1 pr=0 pw=0 time=117 us starts=1 cost=1 size=13 card=1)(object id 76038)
+
+********************************************************************************
+
+SQL ID: axvmz7vbwpj60 Plan Hash: 0
+
+INSERT INTO VISITORS ( VISITOR_ID, CATEGORY_ID, FIRST_NAME, LAST_NAME ) 
+VALUES
+ ( :B4 , :B3 , :B2 , :B1 )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.01       0.02          0          0         11           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.02          0          0         11           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  VISITORS (cr=164 pr=0 pw=0 time=39950 us starts=1)
+
+********************************************************************************
+
+SQL ID: byc5kwqb59967 Plan Hash: 3568537271
+
+SELECT COUNT(*) 
+FROM
+ HOLIDAYS WHERE HOLIDAY_DATE = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=87 us starts=1)
+         0          0          0   INDEX UNIQUE SCAN PK_HOLIDAYS (cr=1 pr=0 pw=0 time=74 us starts=1 cost=1 size=9 card=1)(object id 76104)
+
+********************************************************************************
+
+SQL ID: bbqwnsmssk2z6 Plan Hash: 208041286
+
+INSERT INTO AUDIT_LOGS ( AUDIT_ID, USER_ID, ACTION_NAME, ACTION_TIME, 
+  DB_USERNAME, TABLE_NAME, OPERATION, RESULT, DETAILS ) 
+VALUES
+ ( SEQ_AUDIT_ID.NEXTVAL, NULL, :B3 || ' ' || :B4 , SYSTIMESTAMP, 
+  SYS_CONTEXT('USERENV', 'SESSION_USER'), :B4 , :B3 , :B2 , :B1 )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.01       0.01          0          0          7           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.01          0          0          7           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  AUDIT_LOGS (cr=69 pr=0 pw=0 time=9809 us starts=1)
+         1          1          1   SEQUENCE  SEQ_AUDIT_ID (cr=69 pr=0 pw=0 time=9234 us starts=1)
+
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          1           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          1           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 2)
+********************************************************************************
+
+SQL ID: bcr7n7a4zzup5 Plan Hash: 0
+
+ROLLBACK TO TRACE_TEST
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0         10           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0         10           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.00       0.00          0          0          0           0
+Execute      4      0.00       0.00          0          0          0           3
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        8      0.00       0.01          0          0          0           3
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       33      0.04       0.04          0          0          0           0
+Execute    166      0.17       0.19          0          1         31           3
+Fetch      242      0.01       0.01          0        615          0         394
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      441      0.23       0.25          0        616         31         397
+
+Misses in library cache during parse: 23
+Misses in library cache during execute: 30
+
+   10  user  SQL statements in session.
+   41  internal SQL statements in session.
+   51  SQL statements in session.
+********************************************************************************
+Trace file: orcl_ora_13620_VISITOR_TX.trc
+Trace file compatibility: 12.2.0.0
+Sort options: default
+
+       1  session in tracefile.
+      10  user  SQL statements in trace file.
+      41  internal SQL statements in trace file.
+      51  SQL statements in trace file.
+      44  unique SQL statements in trace file.
+    1048  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

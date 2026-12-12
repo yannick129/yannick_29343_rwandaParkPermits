@@ -143,3 +143,5 @@ Scripts are reconstructed from the conversation, not exported from Oracle or ind
 
 Practical tests completed; screenshot evidence pending. Capacity protection is procedure-based.
 
+## Phase VI — Advanced Programming and Auditing
+Implemented weekday and holiday restrictions, eight security triggers including a compound permit trigger, auditing, employee/viewer roles, SQL injection testing and two traced transactions. Final validation: eight valid/enabled triggers, zero invalid objects, indexes or constraints, 526 visitors, 978 permits and 978 revenue records. Two holiday fixtures and 12 audit records (six allowed, six denied). See docs/phase6_report.pdf and trace/. Source export and local screenshots must be added before final submission.
